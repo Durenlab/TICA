@@ -1,0 +1,41 @@
+# Configuration for the bundled toy example. Paths are relative to example/.
+#
+#   cd example && bash run_example.sh
+
+genome:
+  assembly: toy
+
+training:
+  openness: data/openness.bed
+  expression: data/expression.txt
+  sample_table: data/samples.txt
+  binding_matrix: data/binding_counts.tsv
+  tf_catalog: data/tf_catalog.txt
+  # The published cut-offs select the top 190 TFs and 11,229 REs on the real
+  # 42-sample panel. The toy matrices are smaller and already variable, so
+  # everything is kept.
+  out_dir: output/matrices
+  tf_variance_cutoff: 0.0
+  re_variance_cutoff: 0.0
+
+model:
+  out_dir: output/models
+  tica_p:
+    alpha: 0.02
+    learning_rate: 0.01
+    epochs: 150
+    batch_res: 100
+  tica_h:
+    alpha: 0.02
+    learning_rate: 0.01
+    epochs: 150
+    batch_res: 100
+
+variants:
+  binding_delta: data/variant_binding_delta.tsv
+  out_dir: output
+
+# used by pipeline/04_train_model.py
+
+features:
+  out_dir: output/features

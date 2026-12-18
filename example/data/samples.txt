@@ -1,0 +1,12 @@
+Tissue1_rep1
+Tissue1_rep2
+Tissue2_rep1
+Tissue2_rep2
+Tissue3_rep1
+Tissue3_rep2
+Tissue4_rep1
+Tissue4_rep2
+Tissue5_rep1
+Tissue5_rep2
+Tissue6_rep1
+Tissue6_rep2

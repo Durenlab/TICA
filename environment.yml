@@ -1,0 +1,35 @@
+name: tica
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.9.12
+  - numpy=1.23.*
+  - scipy=1.9.*
+  - pandas=1.5.*
+  - scikit-learn=1.2.1
+  - statsmodels
+  - h5py
+  - pyarrow
+  - matplotlib=3.6.3
+  - seaborn
+  - tqdm
+  - pyyaml
+  - jupyterlab
+  - openpyxl
+  # external tools used by the pipeline
+  - bedtools>=2.30
+  - ucsc-liftover
+  - crossmap
+  - pip
+  - pip:
+      # Install the PyTorch build that matches your CUDA version instead of this
+      # line if you have a GPU; see https://pytorch.org .
+      - torch==1.13.1
+      - pytorch-lightning==1.9.*
+
+# HOMER is NOT installed here. Install it separately (http://homer.ucsd.edu/homer/)
+# and configure the hg19 genome:  perl configureHomer.pl -install hg19
+#
+# The published models were trained with Python 3.9.12, PyTorch 1.13.x and
+# scikit-learn 1.2.1 (Methods, "Modeling tissue specific chromatin accessibility").

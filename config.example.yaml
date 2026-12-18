@@ -1,0 +1,59 @@
+# TICA configuration.
+#
+# Copy to config.yaml and edit the paths for your machine. Every script in
+# pipeline/ and analysis/ takes --config and reads its paths from here, so no
+# path is hard-coded in the code.
+#
+#   cp config.example.yaml config.yaml
+
+genome:
+  assembly: hg19            # all TICA coordinates are hg19
+  fasta: /path/to/hg19.fa
+  homer_bin: /path/to/homer/bin      # directory holding findMotifs.pl
+  motif_file: resources/pwm_nonredundant_peca.motif
+  motif_tf_table: resources/motif_to_tf.txt
+
+# ---- training inputs (ENCODE, 42 samples / 23 tissues) -------------------
+training:
+  re_bed: /path/to/REs_500bp.bed           # 500-bp REs, peak centre +/- 250 bp
+  openness: /path/to/openness_42samples.tsv  # RE x sample, PECA openness score
+  expression: /path/to/tpm_42samples.tsv     # gene x sample, TPM
+  sample_table: /path/to/samples.tsv         # one sample id per line, "<tissue>_<replicate>"
+  binding_matrix: /path/to/RE_by_TF_motif_counts.tsv  # written by pipeline/02_scan_motifs.py
+  tf_catalog: resources/TFs_col2_688TFs.txt  # TFs with a motif annotation
+  variance_threshold: 0.5                    # on ln(1+x); gives 11,229 REs / 190 TFs
+
+model:
+  tica_p:
+    alpha: 0.00254        # selected by ElasticNetCV, l1_ratio = 0.5
+    learning_rate: 1.0e-5
+    epochs: 200
+    batch_res: 100
+  tica_h:
+    alpha: 1.0e-6
+    learning_rate: 1.0e-5
+    epochs: 200
+    batch_res: 100
+
+# ---- variant scoring ------------------------------------------------------
+variants:
+  vcf: /path/to/gtex_v7_wgs.vcf.gz   # dbGaP phs000424.v7.p1 (controlled access)
+  re_bed_all: /path/to/REs_all_2965129.bed
+  tissue_expression: /path/to/tissue_mean_expression_48.tsv
+  out_dir: /path/to/work/variant_scores
+
+# ---- evaluation data ------------------------------------------------------
+evaluation:
+  liver_caqtl_nominal: /path/to/currin2021_nominal.txt
+  liver_caqtl_capeaks: /path/to/currin2021_capeaks_1kb.txt
+  tenk10k_finemap: /path/to/tenk10k_susie_caqtl.tsv
+  gtex_eqtl_finemap: /path/to/opentargets_gtex_v10_susie/   # release 26.09
+  gwas_finemap: /path/to/opentargets_gwas_susie_inf/        # release 26.09
+  chrombpnet_models: /path/to/encode_chrombpnet/            # accessions in Table S16
+  remap_crm: /path/to/remap2022_crm_hg19.bed
+  lambert_tf_table: /path/to/lambert2018_human_tfs.csv
+
+compute:
+  threads: 8
+  slurm_account: ""        # used by pipeline/slurm/*.sbatch
+  slurm_partition: ""

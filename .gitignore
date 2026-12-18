@@ -1,0 +1,33 @@
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.Rhistory
+.DS_Store
+*.egg-info/
+build/
+dist/
+
+# local configuration and scratch output
+config.yaml
+work/
+results/
+example/output/
+logs/
+err_out/
+*.log
+*.out
+*.err
+
+# large data: never commit
+*.h5
+*.hdf5
+*.pt
+*.pth
+*.npy
+*.npz
+*.bam
+*.bigWig
+*.vcf
+*.vcf.gz
+data/
+!example/data/

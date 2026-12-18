@@ -1,0 +1,13 @@
+term	order	beta
+TF17	single	-0.0773
+TF02	single	-0.1538
+TF00	single	-0.0131
+TF16_TF18	pair	-0.1732
+TF08_TF10	pair	-0.2992
+TF06_TF11	pair	-0.0018
+TF07_TF18	pair	0.0265
+TF02_TF10	pair	-0.1131
+TF01_TF08_TF13	triple	-0.001
+TF08_TF13_TF16	triple	-0.0016
+TF00_TF03_TF12	triple	-0.2819
+TF07_TF11_TF15	triple	-0.2208
